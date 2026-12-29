@@ -129,7 +129,7 @@ Three machine learning experiments were evaluated.
 Clone the repository:
 
 ```bash
-git clone https://github.com/SoftCr8ors/Spam-Email-Classifier
+git clone https://github.com/sajid-ahmed2816/spam_emaill_sms_classifier
 ```
 
 Navigate to the project directory:
