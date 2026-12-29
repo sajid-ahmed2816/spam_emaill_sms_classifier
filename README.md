@@ -6,7 +6,7 @@ A machine learning project that classifies SMS messages as **Spam** or **Ham (No
 
 This project uses the SMS Spam Collection dataset to build a machine learning model that identifies unwanted spam messages.
 
-Text preprocessing and TF-IDF vectorization are applied to convert messages into numerical features before classification.
+Text preprocessing and TF-IDF vectorization are applied to convert messages into numerical features before classification. The project also explores the impact of English stop words removal on model performance.
 
 ## Project Objective
 
@@ -17,6 +17,7 @@ The main objective is to develop a machine learning system that can automaticall
 - Text cleaning and preprocessing
 - Exploratory Data Analysis (EDA)
 - TF-IDF text vectorization
+- English stop words removal experiment
 - Multinomial Naive Bayes classification
 - Logistic Regression comparison experiment
 - Model evaluation and confusion matrix
@@ -43,13 +44,15 @@ The main objective is to develop a machine learning system that can automaticall
 1. Load and understand the SMS Spam Collection dataset.
 2. Clean the text by converting it to lowercase and removing punctuation and unnecessary whitespace.
 3. Perform Exploratory Data Analysis (EDA).
-4. Split the dataset into training and testing sets.
-5. Apply TF-IDF vectorization.
-6. Train a Multinomial Naive Bayes classifier.
-7. Evaluate the model using accuracy, precision, recall, F1-score, and confusion matrix.
-8. Test the model with new custom messages.
-9. Save the trained model and TF-IDF vectorizer.
-10. Build a Streamlit application for message classification.
+4. Tokenize the cleaned messages.
+5. Split the dataset into training and testing sets.
+6. Apply TF-IDF vectorization with and without English stop words removal.
+7. Train and evaluate Multinomial Naive Bayes models using both vectorization approaches.
+8. Train Logistic Regression as an additional experiment.
+9. Compare model performance using accuracy, precision, recall, F1-score, and confusion matrix.
+10. Test the best-performing model with new custom messages.
+11. Save the selected model and its corresponding TF-IDF vectorizer using Joblib.
+12. Build a Streamlit application for message classification.
 
 ## Project Structure
 
@@ -94,22 +97,23 @@ The dataset contains SMS messages labeled as ham or spam.
 
 ## Model Performance
 
-Two machine learning algorithms were evaluated.
+Three machine learning experiments were evaluated.
 
-| Metric | Multinomial Naive Bayes | Logistic Regression |
-|---|---:|---:|
-| Accuracy | 94.78% | 95.94% |
-| Ham F1-score | 0.97 | 0.98 |
-| Spam Precision | 1.00 | 0.96 |
-| Spam Recall | 0.59 | 0.71 |
-| Spam F1-score | 0.74 | 0.82 |
+| Metric | NB (Without Stop Words) | NB (With Stop Words) | Logistic Regression |
+|---|---:|---:|---:|
+| Accuracy | 94.78% | **96.32%** | 95.94% |
+| Ham F1-score | 0.97 | 0.98 | 0.98 |
+| Spam Precision | 1.00 | 1.00 | 0.96 |
+| Spam Recall | 0.59 | 0.71 | 0.71 |
+| Spam F1-score | 0.74 | **0.83** | 0.82 |
 
-**Model selection:**
+**Model Selection:**
 
-- Multinomial Naive Bayes is the primary model used in this project.
+- Multinomial Naive Bayes with English stop words removal achieved the best overall performance.
+- It achieved 96.32% accuracy and a spam F1-score of 0.83.
+- Removing English stop words improved spam recall from 0.59 to 0.71.
 - Logistic Regression was evaluated as an additional experiment.
-- Logistic Regression performed better overall on the test dataset.
-- The saved model and Streamlit application use Multinomial Naive Bayes.
+- The saved model and Streamlit application use Multinomial Naive Bayes with stop words removal.
 
 ## Sample Predictions
 
@@ -148,7 +152,7 @@ Run the training script from the project root:
 python -m src.train
 ```
 
-This trains the Multinomial Naive Bayes model and saves the model and TF-IDF vectorizer in the `models/` directory.
+This trains the Multinomial Naive Bayes model using TF-IDF vectorization with English stop words removal and saves the model and vectorizer in the `models/` directory.
 
 ## Make a Prediction
 
