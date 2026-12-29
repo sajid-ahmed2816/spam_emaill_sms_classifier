@@ -40,7 +40,7 @@ def train_model():
   )
 
   # TF-IDF Vectorization
-  tfidf = TfidfVectorizer()
+  tfidf = TfidfVectorizer(stop_words="english")
   X_train_tfidf = tfidf.fit_transform(X_train)
 
   # Model Training
