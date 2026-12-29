@@ -125,7 +125,7 @@ Two machine learning algorithms were evaluated.
 Clone the repository:
 
 ```bash
-git clone https://github.com/sajid-ahmed2816/spam_emaill_sms_classifier/edit/master/README.md
+git clone https://github.com/SoftCr8ors/Spam-Email-Classifier
 ```
 
 Navigate to the project directory:
